@@ -1,3 +1,7 @@
+<p align="center">
+  <img src="docs/logo.svg" width="112" alt="" />
+</p>
+
 <h1 align="center">itoa-rattle</h1>
 
 <p align="center">
@@ -24,6 +28,7 @@
 <p align="center">
   <a href="#quickstart">Quickstart</a> &middot;
   <a href="#formal-verification">Formal verification</a> &middot;
+  <a href="#what-it-took">What it took</a> &middot;
   <a href="#design">Design</a> &middot;
   <a href="#api">API</a> &middot;
   <a href="#tests">Tests</a> &middot;
@@ -54,6 +59,10 @@ assert!(buffer.format(i64::MIN) == "-9223372036854775808");
 | `format` writes the one decimal text that an integer has, and nothing reads or writes memory that it shouldn't | **Proved**, for every input |
 | The texts are those of the Rust crate, for 388,064 integers | **Tested** |
 | How long a call takes, how much memory it uses, and what its timing gives away | **No claim** |
+
+**Related work.** [apenugon/rattle-seeds](https://github.com/apenugon/rattle-seeds/tree/4e7ee0d92c29f66f9c19b4340a8e11a98b28b30d/itoa)
+has an `itoa` in Rattle too. Its contracts bound the length of the text. These say which text it is. Rattle's own
+library also proves its integer formatting, and some of the code here [comes from there](THIRD_PARTY.md).
 
 ## Features
 
@@ -172,6 +181,19 @@ digits into a `str`. The build asks for a proof that they are valid UTF-8.
 
 The proofs say nothing about how long a call takes, how much memory it uses or what can be learnt from its timing. A
 program can still end because it has no stack or heap left.
+[SOUNDNESS.md](SOUNDNESS.md) has the whole list.
+
+## What it took
+
+Lines, without comments and blank ones:
+
+| Code | Contracts and specification | Proofs |
+|--:|--:|--:|
+| 145 | 48 | 646 |
+
+That is more than four lines of proof for each line of code. Most of them are about division: that four digits from one
+division, or eight from a group, are the digits of the whole number. A reader can skip them, since the build checks
+them. The contracts and the specification have to be read.
 
 ## Design
 
@@ -270,25 +292,26 @@ A contract can be proved and still say too little. As a check on that, these bug
 
 ## Benchmarks
 
-Nanoseconds for one call, and the lower the better. `Rust` is `itoa` 1.0.19, compiled by rustc 1.75 with LTO.
+Nanoseconds for one call, and the lower the better. `Rust` is `itoa` 1.0.19, compiled by rustc 1.97 with LTO. A Rattle
+program always needs a processor with AVX2, and Rust's default is any x86-64, so there is a column for each.
 
-| Integer | This crate | Rust |
-|:--|--:|--:|
-| `0u64` | **2.7** | 3.0 |
-| `4294967295u64` | 8.4 | **7.6** |
-| `u64::MAX` | 14.1 | **12.6** |
-| `i64::MIN` | 17.8 | **12.6** |
-| `0i16` | 4.2 | 4.2 |
-| `i16::MIN` | **5.3** | 6.1 |
-| `1234567u32` | **6.1** | 7.3 |
-| `0u128` | 4.6 | **2.0** |
-| `u128::MAX` | 45.8 | **31.0** |
-| `u64`, random lengths | 7.8 | **7.2** |
+| Integer | This crate | Rust, with AVX2 | Rust, as it comes |
+|:--|--:|--:|--:|
+| `0u64` | **2.6** | 3.0 | 3.0 |
+| `4294967295u64` | 8.3 | **7.4** | 8.5 |
+| `u64::MAX` | 14.1 | **12.6** | 15.0 |
+| `i64::MIN` | 17.8 | **12.4** | 13.5 |
+| `0i16` | 4.2 | 3.0 | **2.6** |
+| `i16::MIN` | 5.3 | **4.1** | 4.4 |
+| `1234567u32` | 6.1 | **5.7** | 6.8 |
+| `0u128` | 4.6 | 2.3 | **1.9** |
+| `u128::MAX` | 45.2 | **30.3** | 30.7 |
+| `u64`, random lengths | 7.6 | **7.3** | 8.2 |
 
 These are the best of three runs on a shared cloud machine (Intel Xeon at 2.2 GHz), so small differences mean little.
-Short integers are about as fast as with the Rust crate, and the longest take up to 1.5 times as long. A zero of 128
-bits takes twice as long, since the Rust crate has a case of its own for it. `bazel run //bench` and
-`cargo run --release` in `bench/rust` time the same source.
+For most integers it's about as fast as the Rust crate. The longest ones take up to 1.5 times as long, and a zero of
+128 bits twice as long, since the Rust crate has a case of its own for it. `bazel run //bench` and
+`cargo run --release` in `bench/rust` time the same source. For AVX2 in Rust, set `RUSTFLAGS="-C target-feature=+avx2"`.
 
 ## FAQ
 
@@ -341,6 +364,8 @@ four and eight digits, and their proofs, follow Rattle's own library, copyright 
 [Apache-2.0](licenses/rattle/LICENSE). It adapted them from Rust's standard library, which is under
 [MIT](licenses/rust/LICENSE-MIT) or [Apache-2.0](licenses/rust/LICENSE-APACHE). Their authors have no part in this
 port.
+
+[THIRD_PARTY.md](THIRD_PARTY.md) says what comes from where.
 
 The layout of this page follows [mlkem-native](https://github.com/pq-code-package/mlkem-native) and
 [ETH2030](https://github.com/alt-research/eth2030).
