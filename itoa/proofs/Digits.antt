@@ -1,3 +1,6 @@
+-- Copyright 2026 The itoa-rattle Authors
+-- SPDX-License-Identifier: GPL-3.0-only AND Apache-2.0
+
 -- The code writes the digits of a number from the last to the first.
 -- Most of this follows the proofs of Rattle's own library for the same functions (Apache-2.0).
 from RattleGenerated.Prelude use ThisTarget

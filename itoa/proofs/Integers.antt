@@ -1,3 +1,6 @@
+-- Copyright 2026 The itoa-rattle Authors
+-- SPDX-License-Identifier: GPL-3.0-only
+
 -- Each integer type, and the buffer.
 from RattleGenerated.Prelude use ThisTarget
 mod Integers {𝓁} ⦃this_target : ThisTarget⦄ where

@@ -1,3 +1,6 @@
+// Copyright 2026 The itoa-rattle Authors
+// SPDX-License-Identifier: GPL-3.0-only
+
 //! Integers as decimal text, proved to be the one right text of each.
 //!
 //! The interface is that of the Rust crate `itoa`. Nothing here panics, reads outside an array or

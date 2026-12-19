@@ -1,3 +1,6 @@
+// Copyright 2026 The itoa-rattle Authors
+// SPDX-License-Identifier: GPL-3.0-only AND Apache-2.0
+
 //! Decimal digits, written from the last to the first.
 //!
 //! `spell`, `put_four`, `put_two` and `divide_by_eight_tens` follow the code with which Rattle's own

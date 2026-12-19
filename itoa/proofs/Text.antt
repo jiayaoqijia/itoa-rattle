@@ -1,3 +1,6 @@
+-- Copyright 2026 The itoa-rattle Authors
+-- SPDX-License-Identifier: GPL-3.0-only AND Apache-2.0
+
 -- The text of an integer: there is one, it is UTF-8, and its length.
 -- `digits_are_text`, `number_is_text` and `drop_set` are from Rattle's own library (Apache-2.0).
 

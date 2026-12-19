@@ -1,0 +1,15 @@
+{
+  "name": "itoa-rattle",
+  "owner": {
+    "name": "jiayaoqijia",
+    "url": "https://github.com/jiayaoqijia"
+  },
+  "description": "Use itoa-rattle, a proved and fast integer-to-decimal-text conversion for Rattle that needs no heap.",
+  "plugins": [
+    {
+      "name": "itoa-rattle",
+      "source": "./",
+      "description": "Use itoa-rattle, a proved and fast integer-to-decimal-text conversion for Rattle that needs no heap."
+    }
+  ]
+}

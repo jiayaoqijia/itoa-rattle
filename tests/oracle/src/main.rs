@@ -1,3 +1,6 @@
+// Copyright 2026 The itoa-rattle Authors
+// SPDX-License-Identifier: GPL-3.0-only
+
 //! Writes cases for the vector test, with the texts of the Rust crate `itoa` 1.0.19.
 //!
 //! A line is `TYPE SIGN SIZE TEXT`, where SIZE is the integer's absolute value in base 16. There is

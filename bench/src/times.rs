@@ -1,3 +1,6 @@
+// Copyright 2026 The itoa-rattle Authors
+// SPDX-License-Identifier: GPL-3.0-only
+
 // Times the text of integers. This file also compiles against the Rust crate `itoa`, with which it
 // compares: see README.md.
 

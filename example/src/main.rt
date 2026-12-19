@@ -1,0 +1,23 @@
+// Copyright 2026 The itoa-rattle Authors
+// SPDX-License-Identifier: GPL-3.0-only
+
+//! Writes integers, and proves something about a function that does.
+
+use itoa::Buffer;
+
+/// How many digits a number has. The contract says that the answer is from 1 to 20.
+#[total]
+pub fn digits(number: u64) -> usize
+    ensures { (1 ≤ result) × (result ≤ 20) }
+{
+    let mut buffer = Buffer::new();
+    buffer.format(number).len()
+}
+
+#[unconfined]
+fn main() {
+    let mut buffer = Buffer::new();
+    assert!(buffer.format(1234) == "1234");
+    assert!(buffer.format(i64::MIN) == "-9223372036854775808");
+    println!("{} has {} digits", u64::MAX, digits(u64::MAX));
+}

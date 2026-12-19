@@ -1,3 +1,6 @@
+// Copyright 2026 The itoa-rattle Authors
+// SPDX-License-Identifier: GPL-3.0-only
+
 #[path = "../../src/times.rs"]
 mod times;
 

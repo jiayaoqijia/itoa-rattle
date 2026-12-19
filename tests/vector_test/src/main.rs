@@ -1,3 +1,6 @@
+// Copyright 2026 The itoa-rattle Authors
+// SPDX-License-Identifier: GPL-3.0-only
+
 // Formats the integers of the files named on the command line, which tests/oracle wrote. Its first
 // lines say how to read them.
 
