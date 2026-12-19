@@ -1,0 +1,13 @@
+# Writes integers of every type, with the text that the Rust crate gives each.
+[package]
+name = "oracle"
+version = "0.1.0"
+edition = "2021"
+publish = false
+
+[dependencies]
+itoa = "=1.0.19"
+
+[profile.release]
+debug-assertions = true
+overflow-checks = true
